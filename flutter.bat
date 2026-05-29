@@ -1,0 +1,1 @@
+flutter pub add google_sign_in

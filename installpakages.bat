@@ -1,0 +1,1 @@
+npm install express mongoose cors bcryptjs jsonwebtoken dotenv nodemailer

@@ -1,0 +1,110 @@
+import React, { useState } from "react";
+import axios from "axios";
+
+function Login() {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+  const handleLogin = async () => {
+    try {
+      const res = await axios.post(
+        "http://localhost:5000/api/auth/login",
+        {
+          email,
+          password,
+        }
+      );
+
+      localStorage.setItem(
+        "token",
+        res.data.token
+      );
+
+      alert("Login Successful");
+
+    } catch (err) {
+      alert("Login Failed");
+    }
+  };
+
+  return (
+    <div style={styles.container}>
+      <div style={styles.card}>
+
+        <h1>NexusChat</h1>
+
+        <input
+          type="email"
+          placeholder="Email"
+          style={styles.input}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+
+        <input
+          type="password"
+          placeholder="Password"
+          style={styles.input}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+
+        <button style={styles.button} onClick={handleLogin}>
+          Login
+        </button>
+
+        <button style={styles.googleButton}>
+          Continue with Google
+        </button>
+
+        <p>Forgot Password?</p>
+        <p>Create New Account</p>
+
+      </div>
+    </div>
+  );
+}
+
+const styles = {
+  container: {
+    display: "flex",
+    justifyContent: "center",
+    alignItems: "center",
+    height: "100vh",
+    backgroundColor: "#f0f2f5",
+  },
+
+  card: {
+    backgroundColor: "white",
+    padding: "30px",
+    borderRadius: "10px",
+    width: "350px",
+    textAlign: "center",
+  },
+
+  input: {
+    width: "100%",
+    padding: "12px",
+    marginTop: "10px",
+  },
+
+  button: {
+    width: "100%",
+    padding: "12px",
+    marginTop: "15px",
+    backgroundColor: "#1877f2",
+    color: "white",
+    border: "none",
+    cursor: "pointer",
+  },
+
+  googleButton: {
+    width: "100%",
+    padding: "12px",
+    marginTop: "10px",
+    backgroundColor: "black",
+    color: "white",
+    border: "none",
+    cursor: "pointer",
+  },
+};
+
+export default Login;
